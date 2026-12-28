@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1k3z4ZeIXciWcXZPn/kEEbtuSr99EYFp+ArZ7Sap+Gk='; style-src 'sha256-OLGL6qBjgO+V8UCGYKg65eIJC+fT7xWFP52nTcgCroI='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anmeldung – MediaCreationCenter</title>
+<style>
+body { font-family: "Segoe UI", system-ui, sans-serif; background: #0E1013; color: #E8EAED; margin: 0; padding: 48px 24px; line-height: 1.5; }
+main { max-width: 640px; margin: 0 auto; }
+h1 { font-size: 20px; }
+</style>
+</head>
+<body>
+<main>
+<h1>MediaCreationCenter</h1>
+<p id="text">Diese Seite gehört zur Anmeldung in MediaCreationCenter, hier gibt es nichts zu tun.</p>
+<noscript><p>Bitte schalte JavaScript in deinem Browser ein und melde dich noch einmal an.</p></noscript>
+</main>
+<script>
+(function () {
+  var target = 'http://localhost:47823/oauth/callback/meta';
+  var allowed = ['code', 'state', 'error', 'error_reason', 'error_description'];
+  var given = new URLSearchParams(location.search);
+  var out = new URLSearchParams();
+  allowed.forEach(function (name) {
+    var value = given.get(name);
+    if (value) out.set(name, value);
+  });
+  if (!out.has('code') && !out.has('error')) return;
+  document.getElementById('text').textContent = 'Du wirst zurück zu MediaCreationCenter geleitet.';
+  location.replace(target + '?' + out.toString());
+})();
+</script>
+</body>
+</html>
